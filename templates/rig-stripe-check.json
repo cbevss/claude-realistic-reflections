@@ -1,0 +1,13 @@
+{
+  "name": "stripe-check",
+  "description": "Two strips planned by screen position on a mirror cylinder of radius 40 mm. Used to verify the planner against a render.",
+  "target": [0, 0, 0.1],
+  "camera": {"location": [0, -0.8, 0.1], "look_at": [0, 0, 0.1], "lens_mm": 135},
+  "world": {"reflection_color": [0, 0, 0], "camera_color": [0, 0, 0]},
+  "cards": [
+    {"name": "left_stripe", "type": "strip", "distance": 0.6, "radiance": 0.8,
+     "stripe": {"radius": 0.04, "from": -0.75, "to": -0.55, "z0": 0.02, "z1": 0.18}},
+    {"name": "right_edge", "type": "strip", "distance": 0.6, "radiance": 0.8,
+     "stripe": {"radius": 0.04, "from": 0.8, "to": 0.92, "z0": 0.02, "z1": 0.18}}
+  ]
+}

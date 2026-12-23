@@ -1,0 +1,14 @@
+{
+  "name": "hero-gloss",
+  "description": "Dark-field hero rig for a glossy cylindrical product 0.19 m tall: one broad soft strip left, one thin hard edge right, a graded top card and a flag at front right.",
+  "target": [0, 0, 0.095],
+  "camera": {"location": [0, -0.8, 0.11], "look_at": [0, 0, 0.095], "lens_mm": 100},
+  "world": {"reflection_color": [0.004, 0.004, 0.005], "camera_color": [0.0022, 0.0022, 0.0028]},
+  "cards": [
+    {"name": "key_strip", "type": "gradient", "azimuth_deg": -76, "elevation_deg": 8, "distance": 0.6, "width": 0.36, "height": 0.7, "radiance": 7.0, "feather": 0.14, "gradient": {"axis": "u", "stops": [[0.0, 1.0], [1.0, 0.12]]}},
+    {"name": "rim_strip", "type": "strip", "azimuth_deg": 124, "elevation_deg": 6, "distance": 0.6, "width": 0.09, "height": 0.7, "radiance": 16.0, "feather": 0.08},
+    {"name": "top_soft", "type": "gradient", "azimuth_deg": 0, "elevation_deg": 58, "distance": 0.55, "width": 0.55, "height": 0.4, "radiance": 5.0, "feather": 0.25, "gradient": {"axis": "v", "stops": [[0.0, 0.1], [1.0, 1.0]]}},
+    {"name": "front_fill", "type": "gradient", "azimuth_deg": 30, "elevation_deg": 14, "distance": 0.9, "width": 0.05, "height": 0.6, "radiance": 1.4, "feather": 0.35, "gradient": {"axis": "v", "stops": [[0.0, 0.25], [1.0, 1.0]]}},
+    {"name": "neg_right", "type": "flag", "azimuth_deg": 68, "elevation_deg": 0, "distance": 0.5, "width": 0.25, "height": 0.6}
+  ]
+}

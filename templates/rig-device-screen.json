@@ -1,0 +1,14 @@
+{
+  "name": "device-screen",
+  "description": "Upright glass-fronted device on a brushed plinth. The camera stands off axis so the screen mirrors an empty part of the set; a thin graded card sweeps one corner of the glass.",
+  "target": [0, 0, 0.095],
+  "camera": {"location": [0.3, -0.78, 0.2], "look_at": [0, 0, 0.095], "lens_mm": 100},
+  "world": {"reflection_color": [0.003, 0.003, 0.004], "camera_color": [0.0022, 0.0022, 0.0028]},
+  "cards": [
+    {"name": "screen_sweep", "type": "gradient", "distance": 0.7, "face": {"centre": [0, -0.008, 0.108], "normal": [0, -1, 0], "width": 0.072, "height": 0.146, "overscan": 1.15}, "radiance": 0.5, "gradient": {"axis": "u", "stops": [[0.0, 0.0], [0.5, 0.0], [1.0, 1.0]]}},
+    {"name": "edge_left", "type": "strip", "azimuth_deg": -72, "elevation_deg": 8, "distance": 0.55, "width": 0.12, "height": 0.5, "radiance": 7.0, "feather": 0.2},
+    {"name": "edge_right", "type": "strip", "azimuth_deg": 112, "elevation_deg": 6, "distance": 0.55, "width": 0.06, "height": 0.5, "radiance": 12.0, "feather": 0.1},
+    {"name": "top_soft", "type": "gradient", "azimuth_deg": -10, "elevation_deg": 62, "distance": 0.55, "width": 0.6, "height": 0.4, "radiance": 3.0, "feather": 0.25, "gradient": {"axis": "v", "stops": [[0.0, 0.15], [1.0, 1.0]]}},
+    {"name": "plinth_fill", "type": "gradient", "azimuth_deg": 38, "elevation_deg": 4, "distance": 0.5, "width": 0.3, "height": 0.16, "radiance": 1.6, "feather": 0.3, "gradient": {"axis": "u", "stops": [[0.0, 0.3], [1.0, 1.0]]}}
+  ]
+}

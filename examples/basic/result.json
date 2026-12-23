@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "tolerance": 0.02,
+  "stripes": [
+    {
+      "expected": [
+        -0.75,
+        -0.55
+      ],
+      "measured": [
+        -0.7515,
+        -0.5477
+      ],
+      "max_error": 0.0023
+    },
+    {
+      "expected": [
+        0.8,
+        0.92
+      ],
+      "measured": [
+        0.7978,
+        0.9215
+      ],
+      "max_error": 0.0022
+    }
+  ]
+}

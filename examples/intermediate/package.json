@@ -1,0 +1,12 @@
+{
+  "name": "realistic-reflections-intermediate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1",
+    "three": "0.188.0"
+  }
+}

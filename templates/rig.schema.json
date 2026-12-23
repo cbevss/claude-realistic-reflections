@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reflection rig preset",
+  "type": "object",
+  "required": ["camera", "cards"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "target": {"$ref": "#/$defs/triple"},
+    "camera": {
+      "type": "object",
+      "required": ["location"],
+      "additionalProperties": false,
+      "properties": {"location": {"$ref": "#/$defs/triple"}, "look_at": {"$ref": "#/$defs/triple"}, "lens_mm": {"type": "number", "exclusiveMinimum": 0}}
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"reflection_color": {"$ref": "#/$defs/triple"}, "camera_color": {"$ref": "#/$defs/triple"}}
+    },
+    "cards": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/card"}}
+  },
+  "$defs": {
+    "triple": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+    "card": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "oneOf": [{"required": ["azimuth_deg"]}, {"required": ["stripe"]}, {"required": ["face"]}],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "type": {"enum": ["strip", "gradient", "flag"]},
+        "azimuth_deg": {"type": "number"},
+        "elevation_deg": {"type": "number", "minimum": -90, "maximum": 90},
+        "distance": {"type": "number", "exclusiveMinimum": 0},
+        "stripe": {
+          "type": "object",
+          "required": ["radius", "from", "to", "z0", "z1"],
+          "additionalProperties": false,
+          "properties": {"radius": {"type": "number", "exclusiveMinimum": 0}, "from": {"type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1}, "to": {"type": "number", "exclusiveMinimum": -1, "exclusiveMaximum": 1}, "z0": {"type": "number"}, "z1": {"type": "number"}}
+        },
+        "face": {
+          "type": "object",
+          "required": ["centre", "normal", "width", "height"],
+          "additionalProperties": false,
+          "properties": {"centre": {"$ref": "#/$defs/triple"}, "normal": {"$ref": "#/$defs/triple"}, "width": {"type": "number", "exclusiveMinimum": 0}, "height": {"type": "number", "exclusiveMinimum": 0}, "overscan": {"type": "number", "exclusiveMinimum": 0}}
+        },
+        "width": {"type": "number", "exclusiveMinimum": 0},
+        "height": {"type": "number", "exclusiveMinimum": 0},
+        "radiance": {"type": "number", "minimum": 0},
+        "color": {"$ref": "#/$defs/triple"},
+        "feather": {"type": "number", "minimum": 0, "maximum": 0.5},
+        "gradient": {
+          "type": "object",
+          "required": ["axis", "stops"],
+          "additionalProperties": false,
+          "properties": {"axis": {"enum": ["u", "v"]}, "stops": {"type": "array", "minItems": 2, "maxItems": 16, "items": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 2, "maxItems": 2}}}
+        },
+        "reflection_only": {"type": "boolean"},
+        "casts_shadow": {"type": "boolean"}
+      }
+    }
+  }
+}
